@@ -4,7 +4,7 @@ html,body{margin:0;height:100%;background:#fff;color:#191919;font-family:"Avenir
 <script>(()=>{const S='ee-pass',salt=Uint8Array.from(atob('wpUg9hvIV1iey9anQtAuqg=='),c=>c.charCodeAt(0)),K=document.getElementById('k'),M=document.getElementById('m'),B=K.querySelectorAll('.o b');let v='',busy=0;
 const get=f=>fetch('d/'+f).then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()}),un=(k,b)=>crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(b,0,12)},k,new Uint8Array(b,12));
 const key=async c=>{const r=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:400000},r,256);return crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt'])};
-const go=async(c,saved)=>{busy=1;let b,t;try{b=await get('94f04d7134018b86.bin')}catch(e){K.hidden=false;M.textContent='No internet. Try again.';busy=0;v='';dots();return}
+const go=async(c,saved)=>{busy=1;let b,t;try{b=await get('1cf8ee649021fbba.bin')}catch(e){K.hidden=false;M.textContent='No internet. Try again.';busy=0;v='';dots();return}
 const k=await key(c);try{t=JSON.parse(new TextDecoder().decode(await un(k,b)))}catch(e){if(saved)try{localStorage.removeItem(S)}catch(e){}else M.textContent='Not this number. Try again.';K.hidden=false;v='';busy=0;dots();return}
 try{localStorage.setItem(S,c)}catch(e){}window.OPEN=f=>get(f).then(b=>un(k,b));const s=document.createElement('style');s.textContent=t.css;document.querySelector('style').remove();document.head.append(s);document.getElementById('app').innerHTML='';const j=document.createElement('script');j.textContent=t.js;document.body.append(j);j.remove()};
 const dots=()=>B.forEach((b,i)=>b.className=i<v.length?'f':'');
